@@ -41,7 +41,7 @@ initial begin
 end
 
 initial begin
-    $monitor("start_stop: %b | add_sub: %b | sum: %d | cout: %b", start_stop, add_sub, sum, cout);   
+    $monitor("start_stop: %b | add_sub: %b | sum: %d | cout: %b", start_stop, add_sub, sum, cout);
 end
 
 endmodule

@@ -22,8 +22,11 @@ always @(posedge clk) begin
         enable <= 1'b1;
         addr <= addr + 4'd1;
         a <= dout[63:32];
-        b <= dout[31:0];
-        cin <= add_sub;
+        if (add_sub)
+            b <= ~dout[31:0]; // for subtraction, invert B
+        else
+            b <= dout[31:0];
+        cin <= add_sub; // carry-in is 1 for subtraction, 0 for addition
     end
 end
 
