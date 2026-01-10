@@ -9,21 +9,22 @@ if [ $# -eq 0 ]; then
 fi
 
 # Check if the source file exists
-if [ ! -f "$1.v" ]; then
-    echo "Source file $1.v not found!"
+if [ ! -f "$1" ]; then
+    echo "Source file $1 not found!"
     exit 1
 fi
 
 design=$1
+testbench=$2
 
 echo "Testing:" ${design}
-iverilog -o ${design}_tb ${design}.v test/${design}_tb.v
+iverilog -o ${design}_tb ${design} ${testbench}
 
 if [ $? -eq 0 ]; then
     echo "Simulation successful. Launching gtkwave..."
     vvp ${design}_tb
-    if [ "$2" == "1" ]; then
-        gtkwave dumps/${design}_tb.vcd &
+    if [ "$3" == "1" ]; then
+        gtkwave dumps/${design%.*}_tb.vcd &
     fi
     rm ${design}_tb
 else
