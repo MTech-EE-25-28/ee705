@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Reduce spacing between floats
+\setlength{\floatsep}{5pt}
+\setlength{\textfloatsep}{5pt}
+
+% Header setup
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Assignment 1: Fast Adder Implementation on FPGA}
+\rhead{EE705}
+\thispagestyle{empty}   % Remove header/footer from page 1
+
+\begin{document}
+
+\begingroup
+    \centering
+    \LARGE EE 705: VLSI Design Lab\\
+    \LARGE Assignment 1: Fast Adder Implementation on FPGA\\[0.5em]
+    \large \today\\[0.5em]
+    \large Hari Vikinesh (25M1229), EE6\par
+\endgroup
+
+\rule{\textwidth}{0.4pt}
+
+\section{Question}
+
+Design 32-bit adder/subtractor using Carry Lookahead Adder (CLA) and Brent-Kung Adder (BKA) architectures in Verilog. Simulate and synthesize the designs using Vivado. Generate the bitstream and program it on the FPGA board. Verify the functionality on the board.
+
+\subsection{Adders}
+
+The Design of Brent-Kung Adder and Carry Lookahead Adder is done based on the following reference Figure 1 and Figure 2. The designs are also verified using testbenches (post-syntehsis) in Vivado simulation environment.
+Also, a simple adder using `+` operator is also designed and simulated. Also, a controller is designed to interface with the adders and provide inputs and read outputs using BRAM, VIO and ILA IPs in Vivado.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/cla_adder.png}
+\caption{Carry Lookahead Adder}
+\label{fig:cla_adder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/bk_adder.png}
+\caption{Brent-Kung Adder}
+\label{fig:bk_adder}
+\end{figure}
+
+% \vspace{1em}
+
+\subsection{Vivado Project}
+
+Following Steps are followed to create the Vivado project and synthesize the designs.
+
+\begin{enumerate}
+\item New project is created in Vivado by setting the target board to Pynq-z2.
+\item All the three adder source and testbench files.
+\item The testbench is flexible to choose between the three adders by commenting/uncommenting the appropriate module instantiation.
+\item The simulation is run in Vivado simulator to verify the functionality of the adders.
+\item The top module is set to the adder module and synthesis is run.
+\item Post-syntehsis simulation is run to verify the functionality after synthesis.
+\item Block design is created with the IPs like Block RAM, ILA, VIOs.
+\item For the adders like CLA and BKA using heirarchical design, New IPs are created from the source files.
+\item The block design is connected with the created IPs and constraints are added for the Pynq-z2 board.
+\item The design is synthesized, implemented and bitstream is generated.
+\end{enumerate}
+
+The top module is swapped to test the appropriate adders. The synthesis and implementation is done for all the adders and the resource utilization and timing reports are generated. Also, the bitstream is generated for all the adders for programming the Pynq-z2 board.
+Following Figure shows the final block design connections in Vivado for the adders.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/adder_block_design.png}
+\caption{Adder Debugger Block Design}
+\label{fig:adder_block_design}
+\end{figure}
+
+\subsection{Results}
+
+The following figures shows the post-synthesis simulation waveforms for the three adders.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sa_simulation.png}
+\caption{Simple Adder with `+` operator}
+\label{fig:sa_simulation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/cla_simulation.png}
+\caption{Carry Lookahead Adder}
+\label{fig:cla_simulation}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/bk_simulation.png}
+\caption{Brent-Kung Adder}
+\label{fig:bk_simulation}
+\end{figure}
+
+The following figures show the resource utilization, power and timing summary for the three adders.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sa_report.png}
+\caption{Simple Adder with `+` operator}
+\label{fig:sa_report}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/cla_report.png}
+\caption{Carry Lookahead Adder}
+\label{fig:cla_report}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/bk_report.png}
+\caption{Brent-Kung Adder}
+\label{fig:bk_report}
+\end{figure}
+
+% \subsubsection{Comparison Table}
+
+% \begin{table}[H]
+% \centering
+% \begin{tabular}{|c|c|c|c|}
+% \hline
+% \textbf{Metric} & \textbf{Simple Adder} & \textbf{CLA} & \textbf{BKA} \\
+% \hline
+% LUT & 1602 & 1640 & 1732 \\
+% \hline
+% FF & 2842 & 2842 & 3006 \\
+% \hline
+% Power (mW) & 236 & 236 & 233 \\
+% \hline
+% \end{tabular}
+% \caption{Comparison of Adders}
+% \label{tab:comparison}
+% \end{table}
+
+\subsection{Inferences}
+
+From this assignment and the results, the following inferences can be made:
+
+\begin{itemize}
+  \item The resource utilization (LUTs and FFs) for CLA and BKA is higher than the simple adder as expected.
+  \item The power consumption for all three adders is comparable, as the design is synthesized into an FPGA rather than a ASIC.
+  \item The usage of hierarchical design and IP creation in Vivado facilitates modular design and easier debugging, but adds some overhead in terms of resource utilization and complexity compared to flat designs.
+\end{itemize}
+
+\end{document}
