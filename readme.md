@@ -17,4 +17,4 @@ For the given assignment, verilog design along with the testbench to be designed
 ## Repository Structure
 
 - **a1_adders** - Assignment 1: Design of Adders like Brent Kung, Carry Look Ahead Adder.
-- **/docs/** - This folder contains the assignment problem statement and the detailed report about the solutions.
+- **xx/docs/** - This folder contains the assignment problem statement and the detailed report about the solutions.
