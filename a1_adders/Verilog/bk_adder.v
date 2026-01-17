@@ -1,8 +1,8 @@
 
 module bk_adder #(parameter WIDTH=32) (
-    input [WIDTH-1:0] A,
-    input [WIDTH-1:0] B,
-    input CIN,
+    input  [WIDTH-1:0] A,
+    input  [WIDTH-1:0] B,
+    input  CIN,
     output [WIDTH-1:0] SUM,
     output COUT
 );
@@ -15,46 +15,40 @@ wire [1:0] P4,G4;
 wire [0:0] P5,G5;
 wire [32:0] C;
 
+wire [31:0] B_Mod = B ^ {32{CIN}};
+
+// PG Generation
+assign P0 = A ^ B_Mod;
+assign G0 = A & B_Mod;
+
 genvar i;
 generate
-    for(i=0;i<=31;i=i+1) begin : PG_generation
-        GEN  g(A[i],B[i],G0[i]);
-        PROP  p(A[i],B[i],P0[i]);
-    end
-endgenerate
-
-generate
     for(i=0;i<=15;i=i+1) begin : level_1
-        BlackCell  bc(G0[2*i+1],P0[2*i+1],G0[2*i],G1[i]);
-        GEN  g(P0[2*i+1],P0[2*i],P1[i]);
+        BlackCell  bc(G0[2*i+1],P0[2*i+1],G0[2*i],P0[2*i],P1[i],G1[i]);
     end
 endgenerate
 
 generate
     for(i=0;i<=7;i=i+1) begin : level_2	
-        BlackCell  bc(G1[2*i+1],P1[2*i+1],G1[2*i],G2[i]);
-        GEN  g(P1[2*i+1],P1[2*i],P2[i]);
+        BlackCell  bc(G1[2*i+1],P1[2*i+1],G1[2*i],P1[2*i],P2[i],G2[i]);
     end
 endgenerate
 
 generate
     for(i=0;i<=3;i=i+1) begin : level_3	
-        BlackCell  bc(G2[2*i+1],P2[2*i+1],G2[2*i],G3[i]);
-        GEN  g(P2[2*i+1],P2[2*i],P3[i]);
+        BlackCell  bc(G2[2*i+1],P2[2*i+1],G2[2*i],P2[2*i],P3[i],G3[i]);
     end
 endgenerate
 
 generate
     for(i=0;i<=1;i=i+1) begin : level_4
-        BlackCell  bc(G3[2*i+1],P3[2*i+1],G3[2*i],G4[i]);
-        GEN  g(P3[2*i+1],P3[2*i],P4[i]);
+        BlackCell  bc(G3[2*i+1],P3[2*i+1],G3[2*i],P3[2*i],P4[i],G4[i]);
     end
 endgenerate
 
 generate
     for(i=0;i<=0;i=i+1) begin : level_5
-        BlackCell  bc(G4[2*i+1],P4[2*i+1],G4[2*i],G5[i]);
-        GEN  g(P4[2*i+1],P4[2*i],P5[i]);
+        BlackCell  bc(G4[2*i+1],P4[2*i+1],G4[2*i],P4[2*i],P5[i],G5[i]);
     end
 endgenerate
 
@@ -105,30 +99,11 @@ endmodule
 
 // black Cell Module
 module BlackCell(
-    input A, B, C,
-    output d
+    input A, B, C, D,
+    output E, F
 );
 
-assign d = A | (B & C);
+assign E = B & D;
+assign F = A | (B & C);
 
 endmodule 
-
-// generate Module
-module GEN(
-    input A, B,
-    output c
-);
-
-assign c = A & B;
-
-endmodule
-
-// propagate Module
-module PROP(
-    input A, B,
-    output c
-);
-
-assign c = A ^ B;
-
-endmodule

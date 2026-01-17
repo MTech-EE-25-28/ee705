@@ -4,7 +4,7 @@ module adder_tb;
 reg [31:0] A;
 reg [31:0] B;
 reg CIN;
-wire [31:0] SUM;
+wire signed [31:0] SUM;
 wire COUT;
 
 reg [63:0] test_vectors [0:13];
