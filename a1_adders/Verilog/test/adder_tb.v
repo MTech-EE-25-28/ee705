@@ -27,7 +27,7 @@ bk_adder #(32) uut (
 );
 
 initial begin
-    $dumpfile("dumps/adder_tb.vcd");
+    $dumpfile("a1_adders/Verilog/dumps/adder_tb.vcd");
     $dumpvars(0, adder_tb);
 
     // given test vectors

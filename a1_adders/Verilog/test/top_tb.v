@@ -20,7 +20,7 @@ top uut (
 initial forever #5 clk = ~clk;
 
 initial begin
-    $dumpfile("dumps/top_tb.vcd");
+    $dumpfile("a1_adders/Verilog/dumps/top_tb.vcd");
     $dumpvars(0, top_tb);
     clk = 1'b0;
     start_stop = 1'b0;
