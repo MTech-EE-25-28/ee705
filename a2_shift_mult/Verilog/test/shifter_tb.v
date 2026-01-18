@@ -1,4 +1,4 @@
-
+`timescale 1ns/1ps
 module shifter_tb;
 
 reg [7:0] a;
@@ -10,20 +10,20 @@ reg [11:0] test_vectors [0:31];
 integer i;
 
 // uncomment the desired shifter instantiation
-simple_shifter #(8, 3) uut (
-    .a(a), .shamt(shamt), .direction(direction),
-    .y(y)
-);
-
-// barrel_shifter #(8, 3) uut (
+// simple_shifter #(8, 3) uut (
 //     .a(a), .shamt(shamt), .direction(direction),
 //     .y(y)
 // );
 
+barrel_shifter #(8, 3) uut (
+    .a(a), .shamt(shamt), .direction(direction),
+    .y(y)
+);
+
 initial begin
     $dumpfile("a2_shift_mult/Verilog/dumps/shifter_tb.vcd");
     $dumpvars(0, shifter_tb);
-
+    {a, shamt, direction} = 0; #7; // target correct timing based on board
     // Comprehensive test vectors for logical shifter (left and right)
     // Format: {a[7:0], shamt[2:0], direction[0]} = 12 bits total
     // direction: 0 = left shift, 1 = right shift
@@ -88,7 +88,7 @@ initial begin
 
     for (i = 0; i < 32; i = i + 1) begin
         {a, shamt, direction} = test_vectors[i];
-        #10;
+        #7;
     end
     $finish;
 end

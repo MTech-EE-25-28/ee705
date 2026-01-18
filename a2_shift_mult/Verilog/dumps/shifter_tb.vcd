@@ -1,11 +1,11 @@
 $date
-	Sat Jan 17 15:17:43 2026
+	Sun Jan 18 16:24:43 2026
 $end
 $version
 	Icarus Verilog
 $end
 $timescale
-	1s
+	1ps
 $end
 $scope module shifter_tb $end
 $var wire 8 ! y [7:0] $end
@@ -18,237 +18,918 @@ $var wire 8 & a [7:0] $end
 $var wire 1 # direction $end
 $var wire 3 ' shamt [2:0] $end
 $var wire 8 ( y [7:0] $end
-$var parameter 32 ) SHAMT_WIDTH $end
-$var parameter 32 * WIDTH $end
+$var wire 8 ) stage2_out [7:0] $end
+$var wire 8 * stage1_out [7:0] $end
+$var wire 8 + stage0_out [7:0] $end
+$var wire 8 , shift_input [7:0] $end
+$var wire 8 - reversed_out [7:0] $end
+$var wire 8 . reversed_in [7:0] $end
+$var parameter 32 / SHAMT_WIDTH $end
+$var parameter 32 0 WIDTH $end
+$scope begin reverse_input[0] $end
+$var parameter 2 1 i $end
+$upscope $end
+$scope begin reverse_input[1] $end
+$var parameter 2 2 i $end
+$upscope $end
+$scope begin reverse_input[2] $end
+$var parameter 3 3 i $end
+$upscope $end
+$scope begin reverse_input[3] $end
+$var parameter 3 4 i $end
+$upscope $end
+$scope begin reverse_input[4] $end
+$var parameter 4 5 i $end
+$upscope $end
+$scope begin reverse_input[5] $end
+$var parameter 4 6 i $end
+$upscope $end
+$scope begin reverse_input[6] $end
+$var parameter 4 7 i $end
+$upscope $end
+$scope begin reverse_input[7] $end
+$var parameter 4 8 i $end
+$upscope $end
+$scope begin reverse_output[0] $end
+$var parameter 2 9 i $end
+$upscope $end
+$scope begin reverse_output[1] $end
+$var parameter 2 : i $end
+$upscope $end
+$scope begin reverse_output[2] $end
+$var parameter 3 ; i $end
+$upscope $end
+$scope begin reverse_output[3] $end
+$var parameter 3 < i $end
+$upscope $end
+$scope begin reverse_output[4] $end
+$var parameter 4 = i $end
+$upscope $end
+$scope begin reverse_output[5] $end
+$var parameter 4 > i $end
+$upscope $end
+$scope begin reverse_output[6] $end
+$var parameter 4 ? i $end
+$upscope $end
+$scope begin reverse_output[7] $end
+$var parameter 4 @ i $end
+$upscope $end
+$scope module mux_input $end
+$var wire 8 A in0 [7:0] $end
+$var wire 8 B in1 [7:0] $end
+$var wire 1 # sel $end
+$var wire 8 C out [7:0] $end
+$var parameter 32 D WIDTH $end
+$upscope $end
+$scope module mux_output $end
+$var wire 8 E in1 [7:0] $end
+$var wire 1 # sel $end
+$var wire 8 F out [7:0] $end
+$var wire 8 G in0 [7:0] $end
+$var parameter 32 H WIDTH $end
+$upscope $end
+$scope module mux_s0 $end
+$var wire 8 I in0 [7:0] $end
+$var wire 8 J in1 [7:0] $end
+$var wire 1 K sel $end
+$var wire 8 L out [7:0] $end
+$var parameter 32 M WIDTH $end
+$upscope $end
+$scope module mux_s1 $end
+$var wire 8 N in0 [7:0] $end
+$var wire 8 O in1 [7:0] $end
+$var wire 1 P sel $end
+$var wire 8 Q out [7:0] $end
+$var parameter 32 R WIDTH $end
+$upscope $end
+$scope module mux_s2 $end
+$var wire 8 S in0 [7:0] $end
+$var wire 8 T in1 [7:0] $end
+$var wire 1 U sel $end
+$var wire 8 V out [7:0] $end
+$var parameter 32 W WIDTH $end
+$upscope $end
 $upscope $end
 $upscope $end
 $enddefinitions $end
 $comment Show the parameter values. $end
 $dumpall
-b1000 *
-b11 )
+b1000 W
+b1000 R
+b1000 M
+b1000 H
+b1000 D
+b111 @
+b110 ?
+b101 >
+b100 =
+b11 <
+b10 ;
+b1 :
+b0 9
+b111 8
+b110 7
+b101 6
+b100 5
+b11 4
+b10 3
+b1 2
+b0 1
+b1000 0
+b11 /
 $end
 #0
 $dumpvars
-b10101010 (
+b0 V
+0U
+b0 T
+b0 S
+b0 Q
+0P
+b0 O
+b0 N
+b0 L
+0K
+b0 J
+b0 I
+b0 G
+b0 F
+b0 E
+b0 C
+b0 B
+b0 A
+b0 .
+b0 -
+b0 ,
+b0 +
+b0 *
+b0 )
+b0 (
 b0 '
-b10101010 &
-b0 %
+b0 &
+bx %
 b0 $
 0#
-b10101010 "
-b10101010 !
+b0 "
+b0 !
 $end
-#10
+#7000
+b10101010 !
+b10101010 (
+b10101010 F
+b1010101 -
+b1010101 E
+b10101010 )
+b10101010 G
+b10101010 V
+b10100000 T
+b10101010 *
+b10101010 Q
+b10101010 S
+b10101000 O
+b10101010 +
+b10101010 L
+b10101010 N
+b1010100 J
+b1010101 .
+b1010101 B
+b10101010 ,
+b10101010 C
+b10101010 I
+b10101010 "
+b10101010 &
+b10101010 A
+b0 %
+#14000
+b10101010 -
+b10101010 E
+b1010101 )
+b1010101 G
+b1010101 V
+b1010000 T
+b1010101 *
+b1010101 Q
+b1010101 S
+b1010100 O
+b1010101 +
+b1010101 L
+b1010101 N
+b10101010 J
+b1010101 ,
+b1010101 C
+b1010101 I
+b10101010 !
+b10101010 (
+b10101010 F
 1#
 b1 %
-#20
+#21000
+b101010 -
+b101010 E
+b1010100 )
+b1010100 G
+b1010100 V
+b1000000 T
+b1010100 *
+b1010100 Q
+b1010100 S
+b1010000 O
+b1010100 +
+b1010100 L
+b1010100 N
+b1010100 J
+1K
+b10101010 ,
+b10101010 C
+b10101010 I
 b1010100 !
 b1010100 (
+b1010100 F
 b1 $
 b1 '
 0#
 b10 %
-#30
+#28000
+b1010101 -
+b1010101 E
+b10101010 )
+b10101010 G
+b10101010 V
+b10100000 T
+b10101010 *
+b10101010 Q
+b10101010 S
+b10101000 O
+b10101010 +
+b10101010 L
+b10101010 N
+b10101010 J
+b1010101 ,
+b1010101 C
+b1010101 I
 b1010101 !
 b1010101 (
+b1010101 F
 1#
 b11 %
-#40
+#35000
+b11 -
+b11 E
+b11000000 O
+b11000000 )
+b11000000 G
+b11000000 V
+b0 T
+b11110000 +
+b11110000 L
+b11110000 N
+b11000000 *
+b11000000 Q
+b11000000 S
+b11100000 J
+b1111 .
+b1111 B
+0K
+1P
+b11110000 ,
+b11110000 C
+b11110000 I
 b11000000 !
 b11000000 (
+b11000000 F
 b11110000 "
 b11110000 &
+b11110000 A
 b10 $
 b10 '
 0#
 b100 %
-#50
+#42000
+b111100 -
+b111100 E
+b111100 )
+b111100 G
+b111100 V
+b11000000 T
+b111100 *
+b111100 Q
+b111100 S
+b111100 O
+b1111 +
+b1111 L
+b1111 N
+b11110 J
+b1111 ,
+b1111 C
+b1111 I
 b111100 !
 b111100 (
+b111100 F
 1#
 b101 %
-#60
+#49000
 b11111000 !
 b11111000 (
+b11111000 F
+b11111 -
+b11111 E
+b11111000 )
+b11111000 G
+b11111000 V
+b10000000 T
+b11111000 *
+b11111000 Q
+b11111000 S
+b11111000 O
+b11111110 +
+b11111110 L
+b11111110 N
+b11111110 J
+b11111111 .
+b11111111 B
+1K
+b11111111 ,
+b11111111 C
+b11111111 I
 b11111111 "
 b11111111 &
+b11111111 A
 b11 $
 b11 '
 0#
 b110 %
-#70
+#56000
 b11111 !
 b11111 (
+b11111 F
 1#
 b111 %
-#80
+#63000
+b10101000 O
+b10100000 T
+b101 -
+b101 E
+b10101010 +
+b10101010 L
+b10101010 N
+b10101010 *
+b10101010 Q
+b10101010 S
+b10100000 )
+b10100000 G
+b10100000 V
+b1010100 J
+b1010101 .
+b1010101 B
+0K
+0P
+1U
+b10101010 ,
+b10101010 C
+b10101010 I
 b10100000 !
 b10100000 (
+b10100000 F
 b10101010 "
 b10101010 &
+b10101010 A
 b100 $
 b100 '
 0#
 b1000 %
-#90
+#70000
+b1010 -
+b1010 E
+b1010000 )
+b1010000 G
+b1010000 V
+b1010000 T
+b1010101 *
+b1010101 Q
+b1010101 S
+b1010100 O
+b1010101 +
+b1010101 L
+b1010101 N
+b10101010 J
+b1010101 ,
+b1010101 C
+b1010101 I
 b1010 !
 b1010 (
+b1010 F
 1#
 b1001 %
-#100
+#77000
+b1 -
+b1 E
+b10000000 )
+b10000000 G
+b10000000 V
+b10000000 T
+b10011000 *
+b10011000 Q
+b10011000 S
+b1100000 O
+b10011000 +
+b10011000 L
+b10011000 N
+b10011000 J
+b110011 .
+b110011 B
+1K
+b11001100 ,
+b11001100 C
+b11001100 I
 b10000000 !
 b10000000 (
+b10000000 F
 b11001100 "
 b11001100 &
+b11001100 A
 b101 $
 b101 '
 0#
 b1010 %
-#110
+#84000
+b110 -
+b110 E
+b1100000 )
+b1100000 G
+b1100000 V
+b1100000 T
+b1100110 *
+b1100110 Q
+b1100110 S
+b10011000 O
+b1100110 +
+b1100110 L
+b1100110 N
+b1100110 J
+b110011 ,
+b110011 C
+b110011 I
 b110 !
 b110 (
+b110 F
 1#
 b1011 %
-#120
+#91000
+b10 -
+b10 E
+b1000000 )
+b1000000 G
+b1000000 V
+b1010100 O
+b1000000 T
+b1010101 +
+b1010101 L
+b1010101 N
+b1010100 *
+b1010100 Q
+b1010100 S
+b10101010 J
+b10101010 .
+b10101010 B
+0K
+1P
+b1010101 ,
+b1010101 C
+b1010101 I
 b1000000 !
 b1000000 (
+b1000000 F
 b1010101 "
 b1010101 &
+b1010101 A
 b110 $
 b110 '
 0#
 b1100 %
-#130
+#98000
+b1 -
+b1 E
+b10000000 )
+b10000000 G
+b10000000 V
+b10000000 T
+b10101000 *
+b10101000 Q
+b10101000 S
+b10101000 O
+b10101010 +
+b10101010 L
+b10101010 N
+b1010100 J
+b10101010 ,
+b10101010 C
+b10101010 I
 b1 !
 b1 (
+b1 F
 1#
 b1101 %
-#140
+#105000
+b11111000 *
+b11111000 Q
+b11111000 S
+b11111000 O
+b11111110 +
+b11111110 L
+b11111110 N
+b11111110 J
+b11111111 .
+b11111111 B
+1K
+b11111111 ,
+b11111111 C
+b11111111 I
 b10000000 !
 b10000000 (
+b10000000 F
 b11111111 "
 b11111111 &
+b11111111 A
 b111 $
 b111 '
 0#
 b1110 %
-#150
+#112000
 b1 !
 b1 (
+b1 F
 1#
 b1111 %
-#160
+#119000
+b0 T
+b0 *
+b0 Q
+b0 S
+b0 O
+b0 -
+b0 E
+b0 +
+b0 L
+b0 N
+b0 )
+b0 G
+b0 V
+b0 J
+b0 .
+b0 B
+0U
+b0 ,
+b0 C
+b0 I
 b0 !
 b0 (
+b0 F
 b0 "
 b0 &
+b0 A
 b11 $
 b11 '
 0#
 b10000 %
-#170
+#126000
 1#
 b10001 %
-#180
+#133000
 b1000 !
 b1000 (
+b1000 F
+b10000 -
+b10000 E
+b1000 )
+b1000 G
+b1000 V
+b10000000 T
+b1000 *
+b1000 Q
+b1000 S
+b1000 O
+b10 +
+b10 L
+b10 N
+b10 J
+b10000000 .
+b10000000 B
+b1 ,
+b1 C
+b1 I
 b1 "
 b1 &
+b1 A
 0#
 b10010 %
-#190
+#140000
+b10000 -
+b10000 E
+b1000 )
+b1000 G
+b1000 V
+b10000000 T
+b1000 *
+b1000 Q
+b1000 S
+b1000 O
+b10 +
+b10 L
+b10 N
+b10 J
+b1 .
+b1 B
+b1 ,
+b1 C
+b1 I
 b10000 !
 b10000 (
+b10000 F
 b10000000 "
 b10000000 &
+b10000000 A
 1#
 b10011 %
-#200
+#147000
+b11001 -
+b11001 E
+b10011000 )
+b10011000 G
+b10011000 V
+b10011000 *
+b10011000 Q
+b10011000 S
+b10011000 O
+b1100110 +
+b1100110 L
+b1100110 N
+b11001100 J
+b1100110 .
+b1100110 B
+0K
+b1100110 ,
+b1100110 C
+b1100110 I
 b10011000 !
 b10011000 (
+b10011000 F
 b1100110 "
 b1100110 &
+b1100110 A
 b10 $
 b10 '
 0#
 b10100 %
-#210
+#154000
 b11001 !
 b11001 (
+b11001 F
 1#
 b10101 %
-#220
+#161000
+b10010000 T
+b1001 -
+b1001 E
+b1100100 O
+b10011001 *
+b10011001 Q
+b10011001 S
+b10010000 )
+b10010000 G
+b10010000 V
+b10011001 +
+b10011001 L
+b10011001 N
+b110010 J
+b10011001 .
+b10011001 B
+0P
+1U
+b10011001 ,
+b10011001 C
+b10011001 I
 b10010000 !
 b10010000 (
+b10010000 F
 b10011001 "
 b10011001 &
+b10011001 A
 b100 $
 b100 '
 0#
 b10110 %
-#230
+#168000
 b1001 !
 b1001 (
+b1001 F
 1#
 b10111 %
-#240
+#175000
+b1111 -
+b1111 E
+b11110000 )
+b11110000 G
+b11110000 V
+b11110000 T
+b1111 *
+b1111 Q
+b1111 S
+b111100 O
+b1111 +
+b1111 L
+b1111 N
+b11110 J
+b11110000 .
+b11110000 B
+b1111 ,
+b1111 C
+b1111 I
 b11110000 !
 b11110000 (
+b11110000 F
 b1111 "
 b1111 &
+b1111 A
 0#
 b11000 %
-#250
+#182000
+b1111 -
+b1111 E
+b11110000 )
+b11110000 G
+b11110000 V
+b11110000 T
+b1111 *
+b1111 Q
+b1111 S
+b111100 O
+b1111 +
+b1111 L
+b1111 N
+b11110 J
+b1111 .
+b1111 B
+b1111 ,
+b1111 C
+b1111 I
 b1111 !
 b1111 (
+b1111 F
 b11110000 "
 b11110000 &
+b11110000 A
 1#
 b11001 %
-#260
+#189000
+b1 -
+b1 E
+b10000000 )
+b10000000 G
+b10000000 V
+b10000000 T
+b1011000 *
+b1011000 Q
+b1011000 S
+b1100000 O
+b1011000 +
+b1011000 L
+b1011000 N
+b1011000 J
+b110101 .
+b110101 B
+1K
+b10101100 ,
+b10101100 C
+b10101100 I
 b10000000 !
 b10000000 (
+b10000000 F
 b10101100 "
 b10101100 &
+b10101100 A
 b101 $
 b101 '
 0#
 b11010 %
-#270
+#196000
+b101 -
+b101 E
+b10100000 )
+b10100000 G
+b10100000 V
+b10100000 T
+b1101010 *
+b1101010 Q
+b1101010 S
+b10101000 O
+b1101010 +
+b1101010 L
+b1101010 N
+b1101010 J
+b110101 ,
+b110101 C
+b110101 I
 b101 !
 b101 (
+b101 F
 1#
 b11011 %
-#280
+#203000
+b11100000 T
+b11111110 *
+b11111110 Q
+b11111110 S
+b11111000 O
+b1111111 -
+b1111111 E
+b11111110 +
+b11111110 L
+b11111110 N
+b11111110 )
+b11111110 G
+b11111110 V
+b11111110 J
+b11111111 .
+b11111111 B
+0U
+b11111111 ,
+b11111111 C
+b11111111 I
 b11111110 !
 b11111110 (
+b11111110 F
 b11111111 "
 b11111111 &
+b11111111 A
 b1 $
 b1 '
 0#
 b11100 %
-#290
+#210000
 b1111111 !
 b1111111 (
+b1111111 F
 1#
 b11101 %
-#300
+#217000
+b11111100 O
+b11000000 T
+b11 -
+b11 E
+b1111111 +
+b1111111 L
+b1111111 N
+b11111100 *
+b11111100 Q
+b11111100 S
+b11000000 )
+b11000000 G
+b11000000 V
+b11111110 .
+b11111110 B
+0K
+1P
+1U
+b1111111 ,
+b1111111 C
+b1111111 I
 b11000000 !
 b11000000 (
+b11000000 F
 b1111111 "
 b1111111 &
+b1111111 A
 b110 $
 b110 '
 0#
 b11110 %
-#310
+#224000
+b11 -
+b11 E
+b11000000 )
+b11000000 G
+b11000000 V
+b11000000 T
+b11111100 *
+b11111100 Q
+b11111100 S
+b11111100 O
+b1111111 +
+b1111111 L
+b1111111 N
+b11111110 J
+b1111111 .
+b1111111 B
+b1111111 ,
+b1111111 C
+b1111111 I
 b11 !
 b11 (
+b11 F
 b11111110 "
 b11111110 &
+b11111110 A
 1#
 b11111 %
-#320
+#231000
 b100000 %

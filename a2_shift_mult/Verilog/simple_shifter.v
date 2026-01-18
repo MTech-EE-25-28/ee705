@@ -6,6 +6,8 @@ module simple_shifter #(parameter WIDTH=8, parameter SHAMT_WIDTH=3) (
     output [WIDTH-1:0] y
 );
 
-assign y = (direction == 0) ? (a << shamt) : (a >> shamt);
-
+assign y = (direction === 1'b0) ? (a << shamt) :
+           (direction === 1'b1) ? (a >> shamt) :
+           {WIDTH{1'b0}};
+           
 endmodule
