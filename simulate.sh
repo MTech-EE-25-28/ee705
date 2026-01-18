@@ -1,8 +1,11 @@
 #!/bin/sh
 
+###############################################################################
+# Usage
+###############################################################################
 if [ $# -lt 1 ]; then
-    echo "Usage: $0 <testbench_module_name> [wave]"
-    echo "Examples:"
+    echo "Usage: $0 <testbench_name> [wave]"
+    echo "Example:"
     echo "  $0 adder_tb"
     echo "  $0 shifter_top_tb wave"
     exit 1
@@ -10,37 +13,55 @@ fi
 
 TB_NAME=$1
 WAVE_FLAG=$2
+OUT=sim_${TB_NAME}
 
-# 1️⃣ Find testbench (nested OR flat)
+###############################################################################
+# 1) Find testbench file (flat OR nested)
+###############################################################################
 TB_FILE=$(find . -type f \
     \( -path "*/Verilog/test/${TB_NAME}.v" \
        -o -path "*/Verilog/*/test/${TB_NAME}.v" \))
 
 if [ -z "$TB_FILE" ]; then
-    echo "❌ Error: Testbench ${TB_NAME}.v not found"
+    echo "❌ ERROR: Testbench ${TB_NAME}.v not found"
     exit 1
 fi
 
-# 2️⃣ Derive design root
-# If path contains /Verilog/<block>/test → design root is .../Verilog/<block>
-# Else → design root is .../Verilog
+###############################################################################
+# 2) Derive DESIGN_DIR and VERILOG_ROOT
+###############################################################################
 case "$TB_FILE" in
     */Verilog/*/test/*)
+        # a2_shift_mult/Verilog/shifter/test/tb.v
         DESIGN_DIR=$(dirname "$(dirname "$TB_FILE")")
+        VERILOG_ROOT=$(dirname "$DESIGN_DIR")
         ;;
     */Verilog/test/*)
-        DESIGN_DIR=$(dirname "$(dirname "$(dirname "$TB_FILE")")")
+        # a1_adders/Verilog/test/tb.v
+        DESIGN_DIR=$(dirname "$TB_FILE")
+        VERILOG_ROOT=$(dirname "$DESIGN_DIR")
         ;;
 esac
 
-echo "Testbench file : $TB_FILE"
-echo "Design root    : $DESIGN_DIR"
+echo "Testbench     : $TB_FILE"
+echo "Design root   : $DESIGN_DIR"
+echo "Verilog root  : $VERILOG_ROOT"
 
-OUT=sim_${TB_NAME}
-
-# 3️⃣ Compile (exclude dumps)
-iverilog -g2012 -s "$TB_NAME" -o "$OUT" \
-    $(find "$DESIGN_DIR" -type f -name "*.v" ! -path "*/dumps/*")
+###############################################################################
+# 4) Compile - find source files correctly
+###############################################################################
+case "$TB_FILE" in
+    */Verilog/*/test/*)
+        # For nested structure (a2_shift_mult), compile only from that subfolder
+        iverilog -g2012 -s "$TB_NAME" -o "$OUT" \
+            $(find "$DESIGN_DIR" -type f -name "*.v" ! -path "*/dumps/*")
+        ;;
+    */Verilog/test/*)
+        # For flat structure (a1_adders), compile from Verilog root
+        iverilog -g2012 -s "$TB_NAME" -o "$OUT" \
+            $(find "$VERILOG_ROOT" -type f -name "*.v" ! -path "*/dumps/*")
+        ;;
+esac
 
 if [ $? -ne 0 ]; then
     echo "❌ Compilation failed"
@@ -49,29 +70,38 @@ fi
 
 echo "✅ Compilation successful"
 
-# 4️⃣ Locate COE file
+###############################################################################
+# 5) Locate COE file (optional)
+###############################################################################
 TB_COE=$(dirname "$TB_FILE")/test_vector.coe
 
-if [ ! -f "$TB_COE" ]; then
-    echo "⚠️  COE file not found: $TB_COE"
-else
+if [ -f "$TB_COE" ]; then
     echo "Using COE file: $TB_COE"
+    COE_ARG="+COE=$TB_COE"
+else
+    COE_ARG=""
 fi
 
-# 5️⃣ Run simulation
-vvp "$OUT" +COE="$TB_COE"
+###############################################################################
+# 6) Run simulation
+###############################################################################
+vvp "$OUT" $COE_ARG
 
-# 6️⃣ Optional waveform
+###############################################################################
+# 7) Open waveform ONLY if requested
+###############################################################################
 if [ "$WAVE_FLAG" = "wave" ]; then
-    VCD_FILE=$(find "$DESIGN_DIR" -name "*${TB_NAME}*.vcd" \
-               -o -path "*/dumps/*${TB_NAME}*.vcd" 2>/dev/null | head -n 1)
+    VCD_FILE="$VERILOG_ROOT/dumps/${TB_NAME}.vcd"
 
-    if [ -n "$VCD_FILE" ]; then
+    if [ -f "$VCD_FILE" ]; then
         echo "Opening waveform: $VCD_FILE"
         gtkwave "$VCD_FILE" &
     else
-        echo "⚠️  Wave flag passed, but no VCD found"
+        echo "⚠️  VCD not found: $VCD_FILE"
     fi
 fi
 
+###############################################################################
+# 8) Cleanup
+###############################################################################
 rm -f "$OUT"
