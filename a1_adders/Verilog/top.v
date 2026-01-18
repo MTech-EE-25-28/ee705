@@ -1,6 +1,3 @@
-`include "adder.v"
-`include "controller.v"
-`include "BRAM.v"
 
 module top (
     input clk,
