@@ -49,10 +49,19 @@ fi
 
 echo "✅ Compilation successful"
 
-# 4️⃣ Run simulation
-vvp "$OUT"
+# 4️⃣ Locate COE file
+TB_COE=$(dirname "$TB_FILE")/test_vector.coe
 
-# 5️⃣ Optional waveform
+if [ ! -f "$TB_COE" ]; then
+    echo "⚠️  COE file not found: $TB_COE"
+else
+    echo "Using COE file: $TB_COE"
+fi
+
+# 5️⃣ Run simulation
+vvp "$OUT" +COE="$TB_COE"
+
+# 6️⃣ Optional waveform
 if [ "$WAVE_FLAG" = "wave" ]; then
     VCD_FILE=$(find "$DESIGN_DIR" -name "*${TB_NAME}*.vcd" \
                -o -path "*/dumps/*${TB_NAME}*.vcd" 2>/dev/null | head -n 1)
