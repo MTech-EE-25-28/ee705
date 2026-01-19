@@ -7,6 +7,7 @@
 \usepackage{float}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage[colorlinks=true, urlcolor=cyan, linkcolor=blue]{hyperref}
 
 % Reduce spacing between floats
 \setlength{\floatsep}{5pt}
@@ -35,84 +36,72 @@
 
 Design a 16-bit Dadda Multiplier using half adders and full adders. The last stage of Dadda multiplier will utilize the 32-bit Brent-Kung adder. Verify the design on FPGA using Vivado simulator.
 
-\subsection{Adders}
+\subsection{Multipliers}
 
-The Design of Dadda Multiplier is done based on the following reference . The design is also verified using testbenches (post-syntehsis \& post-implementation) in Vivado simulation environment.
-Also, a simple adder using `+` operator is also designed and simulated. Also, a controller is designed to interface with the multiplier and provide inputs and read outputs using BRAM, VIO and ILA IPs in Vivado.
+The Design of Dadda Multiplier is done based on the following reference \href{https://docs.google.com/spreadsheets/d/e/2PACX-1vS4fqf7yDcBS-re28eR3QRD31QiURg5WYzNgis3KAKJHeaa_xbbi2j98KmsmqbxE0j1IybLdr4DnjsX/pubhtml}{sheet} with detailed connection description. The design is also verified using testbenches (post-syntehsis \& post-implementation) in Vivado simulation environment.
+Also, a simple multiplier using * operator is also designed and simulated. Additionally, a controller is designed to interface with the multiplier and provide inputs and read outputs using BRAM, VIO and ILA IPs in Vivado.
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/cla_adder.png}
-% \caption{Carry Lookahead Adder}
-% \label{fig:cla_adder}
-% \end{figure}
+The following figure show the Dadda Multiplier Reduction Stage 2. All other stages are designed similarly and can be referred from the above sheet.
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/bk_adder.png}
-% \caption{Brent-Kung Adder}
-% \label{fig:bk_adder}
-% \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/dm_reduction.png}
+\caption{Dadda Multiplier Reduction Stage 2}
+\label{fig:dm_reduction}
+\end{figure}
 
 % \vspace{1em}
 
 The top module is swapped to test the appropriate multipliers. The synthesis and implementation is done for both the multipliers and the resource utilization are generated. Also, the bitstream is generated for all the multipliers for programming the Pynq-z2 board.
 Following Figure shows the final block design connections in Vivado for the multipliers.
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/dm_block_design.png}
-% \caption{Multiplier Block Design}
-% \label{fig:multiplier_block_design}
-% \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/dm_block_design.png}
+\caption{Multiplier Block Design}
+\label{fig:multiplier_block_design}
+\end{figure}
 
 \subsection{Results}
 
-The following figures shows the post-synthesis simulation waveforms for both multipliers.
+The following figures shows the post-implementation simulation waveforms for both multipliers.
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/sa_simulation.png}
-% \caption{Simple Multiplier with `*` operator}
-% \label{fig:sa_simulation}
-% \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sm_simulation.png}
+\caption{Simple Multiplier with * operator}
+\label{fig:sm_simulation}
+\end{figure}
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/cla_simulation.png}
-% \caption{Carry Lookahead Adder}
-% \label{fig:cla_simulation}
-% \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/dm_simulation.png}
+\caption{Dadda Multiplier}
+\label{fig:dm_simulation}
+\end{figure}
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/bk_simulation.png}
-% \caption{Brent-Kung Adder}
-% \label{fig:bk_simulation}
-% \end{figure}
+The following figures show the resource utilization for the two multipliers.
 
-% The following figures show the resource utilization, power and timing summary for the three adders.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/sm_report.png}
+\caption{Simple Multiplier Resource Utilization}
+\label{fig:sm_report}
+\end{figure}
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/sa_report.png}
-% \caption{Simple Adder with `+` operator}
-% \label{fig:sa_report}
-% \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/dm_report.png}
+\caption{Dadda Multiplier Resource Utilization}
+\label{fig:dm_report}
+\end{figure}
 
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/cla_report.png}
-% \caption{Carry Lookahead Adder}
-% \label{fig:cla_report}
-% \end{figure}
-
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=\textwidth]{assets/bk_report.png}
-% \caption{Brent-Kung Adder}
-% \label{fig:bk_report}
-% \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/dm_project_report.png}
+\caption{Dadda Multiplier Project Report}
+\label{fig:dm_project_report}
+\end{figure}
 
 \subsection{Inferences}
 
@@ -120,7 +109,7 @@ From this assignment and the results, the following inferences can be made:
 
 \begin{itemize}
   \item The resource utilization (LUTs) for dadda multiplier is higher than the simple multiplier as expected.
-  \item The power consumption for both multipliers is comparable, as the design is synthesized into an FPGA rather than a ASIC.
+  \item Multiplier built using * operator infers a multiplier from the DSP blocks available in the FPGA while the Dadda multiplier is built using only LUTs and Flip-flops.
 \end{itemize}
 
 \section{Question}
@@ -130,7 +119,7 @@ Design a 8-bit Logical Left and Right Shifter using Logarithmic Barrel Shifter a
 \subsection{Shifters}
 
 The Design of Logarithmic barrel shifter is done based on the following reference \ref{fig:barrel_shifter}. The designs are also verified using testbenches (post-syntehsis and post-implementation) in Vivado simulation environment.
-Also, a simple Logarithmic shifter using `>>` and `<<` operator is also designed and simulated. Also, a controller is designed to interface with the shifters and provide inputs and read outputs using BRAM, VIO and ILA IPs in Vivado.
+Also, a simple Logarithmic shifter using $>>$ and $<<$ operator is also designed and simulated. Additionally, a controller is designed to interface with the shifters and provide inputs and read outputs using BRAM, VIO and ILA IPs in Vivado.
 
 \begin{figure}[H]
 \centering
@@ -162,7 +151,7 @@ Following Figure shows the final block design connections in Vivado for the shif
 
 \subsection{Results}
 
-The following figures shows the post-synthesis simulation waveforms for the three adders.
+The following figures shows the post-synthesis simulation waveforms for the shifters.
 
 \begin{figure}[H]
 \centering
@@ -200,25 +189,6 @@ The following figures show the resource utilization for the two shifters.
 \caption{Logarithmic Barrel Shifter Project Report}
 \label{fig:bs_project_report}
 \end{figure}
-
-% \subsubsection{Comparison Table}
-
-% \begin{table}[H]
-% \centering
-% \begin{tabular}{|c|c|c|c|}
-% \hline
-% \textbf{Metric} & \textbf{Simple Adder} & \textbf{CLA} & \textbf{BKA} \\
-% \hline
-% LUT & 1602 & 1640 & 1732 \\
-% \hline
-% FF & 2842 & 2842 & 3006 \\
-% \hline
-% Power (mW) & 236 & 236 & 233 \\
-% \hline
-% \end{tabular}
-% \caption{Comparison of Adders}
-% \label{tab:comparison}
-% \end{table}
 
 \subsection{Inferences}
 
