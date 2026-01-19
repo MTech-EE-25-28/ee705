@@ -21,17 +21,17 @@ controller ctrl (
     .b(b)
 );
 
-simple_multiplier #(16) mult_inst (
+// simple_multiplier #(16) mult_inst (
+//     .a(a),
+//     .b(b),
+//     .product(product)
+// );
+
+dadda_multiplier #(16) dadda_inst (
     .a(a),
     .b(b),
     .product(product)
 );
-
-// dadda_multiplier #(16) dadda_inst (
-//     .A(a),
-//     .B(b),
-//     .PRODUCT(product)
-// );
 
 BRAM mem (
     .clk(clk),

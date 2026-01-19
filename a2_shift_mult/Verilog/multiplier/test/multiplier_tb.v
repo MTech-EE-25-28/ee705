@@ -9,15 +9,15 @@ reg [31:0] test_vectors [0:27];
 integer i;
 
 // uncomment the desired multiplier instantiation
-simple_multiplier #(16) uut (
-    .a(a), .b(b),
-    .product(product)
-);
-
-// dadda_multiplier #(16) uut (
+// simple_multiplier #(16) uut (
 //     .a(a), .b(b),
 //     .product(product)
 // );
+
+dadda_multiplier #(16) uut (
+    .a(a), .b(b),
+    .product(product)
+);
 
 initial begin
     $dumpfile("a2_shift_mult/Verilog/dumps/multiplier_tb.vcd");
