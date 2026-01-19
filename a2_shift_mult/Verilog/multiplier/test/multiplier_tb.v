@@ -1,4 +1,4 @@
-
+`timescale 1ns/1ps
 module multiplier_tb;
 
 reg signed [15:0] a;
@@ -22,7 +22,7 @@ dadda_multiplier #(16) uut (
 initial begin
     $dumpfile("a2_shift_mult/Verilog/dumps/multiplier_tb.vcd");
     $dumpvars(0, multiplier_tb);
-
+    {a, b} = 0; #10; // target correct timing based on board
     // Test Case 1: Positive × Positive (small values)
     test_vectors[ 0] = {16'd5, 16'd3};           // 5 × 3 = 15
     test_vectors[ 1] = {16'd10, 16'd7};          // 10 × 7 = 70
@@ -72,7 +72,7 @@ initial begin
     for (i = 0; i < 28; i = i + 1) begin
         {a, b} = test_vectors[i];
         // $display("Test %0d: a = %b, b = %b", i, a, b);
-        #10;
+        #20;
     end
     $finish;
 end
