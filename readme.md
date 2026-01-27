@@ -17,4 +17,6 @@ For the given assignment, verilog design along with the testbench to be designed
 ## Repository Structure
 
 - **a1_adders** - Assignment 1: Design of Adders like Brent Kung, Carry Look Ahead Adder.
+- **a2_shift_mult** - Assignment 2: Design of Logarithmic Barrel Shifter and Dadda Multiplier.
+- **a3_axi_bram** - Assignment 3: Design of AXI4 Lite protocol and AXI-BRAM interface
 - **xx/docs/** - This folder contains the assignment problem statement and the detailed report about the solutions.
