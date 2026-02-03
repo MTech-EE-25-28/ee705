@@ -7,6 +7,8 @@
 \usepackage{float}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{svg}
+
 \usepackage[colorlinks=true, urlcolor=cyan, linkcolor=blue]{hyperref}
 
 % Verilog listings style
@@ -125,6 +127,15 @@ The AXI BRAM read interface module (\texttt{axi\_lite\_master\_reader}) implemen
   \item \textbf{DONE}: Complete operation after reading all words
 \end{itemize}
 
+The following figure shows the state machine diagram for the AXI BRAM Read operation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/axi4lite_reader_fsm.png}
+\caption{AXI BRAM Read FSM Diagram}
+\label{fig:axi4lite_reader_fsm}
+\end{figure}
+
 The module reads a configurable number of 32-bit words (default 30) from sequential BRAM addresses, incrementing by 4 bytes for each word. The write channels are tied off as this is a read-only interface.
 
 \subsection{Simulation Results}
@@ -166,10 +177,18 @@ The AXI BRAM Read-Write interface module (\texttt{axi\_bram\_rw}) implements a c
   \item \textbf{COMPUTE}: Extract 16-bit operands and trigger multiplication
   \item \textbf{SEND\_WRITE}: Send write address and data on AW and W channels
   \item \textbf{CHECK\_BSTAT}: Check if write response is ready
-  \item \textbf{WAIT\_BVALID}: Wait for write response
   \item \textbf{UPDATE\_ADDR}: Update addresses for next iteration
   \item \textbf{DONE}: Complete all operations
 \end{itemize}
+
+The following figure shows the state machine diagram for the AXI BRAM Read-Write with Dadda Multiplier module.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/axi4lite_rw_fsm.png}
+\caption{AXI BRAM Dadda Multiplier FSM Diagram}
+\label{fig:axi_bram_dadda_fsm}
+\end{figure}
 
 The BRAM is initialized with a COE file containing test vectors in the first half. Each 32-bit word contains two 16-bit operands: upper 16 bits (A) and lower 16 bits (B). These are extracted, multiplied using a Signed Dadda multiplier, and the 32-bit results are written back to BRAM starting at address 0x004C (second half).
 
