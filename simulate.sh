@@ -1,8 +1,6 @@
 #!/bin/sh
 
-###############################################################################
 # Usage
-###############################################################################
 if [ $# -lt 1 ]; then
     echo "Usage: $0 <testbench_name> [wave]"
     echo "Example:"
@@ -15,21 +13,18 @@ TB_NAME=$1
 WAVE_FLAG=$2
 OUT=sim_${TB_NAME}
 
-###############################################################################
 # 1) Find testbench file (flat OR nested)
-###############################################################################
 TB_FILE=$(find . -type f \
     \( -path "*/Verilog/test/${TB_NAME}.v" \
-       -o -path "*/Verilog/*/test/${TB_NAME}.v" \))
+       -o -path "*/Verilog/*/test/${TB_NAME}.v" \
+       -o -path "*/Verilog/${TB_NAME}.v" \) )
 
 if [ -z "$TB_FILE" ]; then
     echo "❌ ERROR: Testbench ${TB_NAME}.v not found"
     exit 1
 fi
 
-###############################################################################
 # 2) Derive DESIGN_DIR and VERILOG_ROOT
-###############################################################################
 case "$TB_FILE" in
     */Verilog/*/test/*)
         # a2_shift_mult/Verilog/shifter/test/tb.v
@@ -47,9 +42,7 @@ echo "Testbench     : $TB_FILE"
 echo "Design root   : $DESIGN_DIR"
 echo "Verilog root  : $VERILOG_ROOT"
 
-###############################################################################
-# 4) Compile - find source files correctly
-###############################################################################
+# 3) Compile - find source files correctly
 case "$TB_FILE" in
     */Verilog/*/test/*)
         # For nested structure (a2_shift_mult), compile only from that subfolder
@@ -70,9 +63,7 @@ fi
 
 echo "✅ Compilation successful"
 
-###############################################################################
-# 5) Locate COE file (optional)
-###############################################################################
+# 4) Locate COE file (optional)
 TB_COE=$(dirname "$TB_FILE")/test_vector.coe
 
 if [ -f "$TB_COE" ]; then
@@ -82,14 +73,10 @@ else
     COE_ARG=""
 fi
 
-###############################################################################
-# 6) Run simulation
-###############################################################################
+# 5) Run simulation
 vvp "$OUT" $COE_ARG
 
-###############################################################################
-# 7) Open waveform ONLY if requested
-###############################################################################
+# 6) Open waveform ONLY if requested
 if [ "$WAVE_FLAG" = "wave" ]; then
     VCD_FILE="$VERILOG_ROOT/dumps/${TB_NAME}.vcd"
 
@@ -101,7 +88,5 @@ if [ "$WAVE_FLAG" = "wave" ]; then
     fi
 fi
 
-###############################################################################
-# 8) Cleanup
-###############################################################################
+# 7) Cleanup
 rm -f "$OUT"
