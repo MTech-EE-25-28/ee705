@@ -4,7 +4,7 @@
 basename="${1##*/}" # remove folder path
 filename="${basename%.*}"
 
-ARCH=rv32i
+ARCH=rv32im
 ROM=2048
 RAM=64
 STACK=8

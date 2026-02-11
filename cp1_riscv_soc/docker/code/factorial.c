@@ -56,14 +56,18 @@
 #endif
 
 /* Factorial Function*/
-int factorial(int n) {
-    int result = 1, i;
+int64_t factorial(int n) {
+    int64_t result = 1;
+    int i;
+    // for (i = 2; i <= n; i++) {
+    //     int j, temp = 0;
+    //     for (j = 0; j < i; j++) {
+    //         temp += result;
+    //     }
+    //     result = temp;
+    // }
     for (i = 2; i <= n; i++) {
-        int j, temp = 0;
-        for (j = 0; j < i; j++) {
-            temp += result;
-        }
-        result = temp;
+        result *= i;
     }
     return result;
 }
