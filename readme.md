@@ -43,5 +43,5 @@ If you want to open gtkwave, use wave as argument
 - **a1_adders** - Assignment 1: Design of Adders like Brent Kung, Carry Look Ahead Adder.
 - **a2_shift_mult** - Assignment 2: Design of Logarithmic Barrel Shifter and Dadda Multiplier.
 - **a3_axi_bram** - Assignment 3: Design of AXI4 Lite protocol and AXI-BRAM interface.
-- **cp1_riscv_soc** - Course Project 1: Design of Mini RISC-V SoC with a Hardware Accelerator.
+- **riscv_soc_hw** - Course Project: Design of Mini RISC-V SoC with a Hardware Accelerator.
 - **xx/docs/** - This folder contains the assignment problem statement and the detailed report about the solutions.
